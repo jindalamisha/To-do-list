@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Advanced Todo App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span>TaskFlow</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-filter="all">
+                    <i class="fa-solid fa-inbox"></i>
+                    <span>All Tasks</span>
+                    <span class="nav-count" id="allCount">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="active">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Active</span>
+                    <span class="nav-count" id="activeCount">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="completed">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Completed</span>
+                    <span class="nav-count" id="completedCount">0</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-section">
+
+                <div class="section-title">
+                    <span>Priority</span>
+                </div>
+
+                <button class="priority-filter" data-priority="high">
+                    <span class="priority-dot high"></span>
+                    High Priority
+                </button>
+
+                <button class="priority-filter" data-priority="medium">
+                    <span class="priority-dot medium"></span>
+                    Medium Priority
+                </button>
+
+                <button class="priority-filter" data-priority="low">
+                    <span class="priority-dot low"></span>
+                    Low Priority
+                </button>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button id="themeToggle" class="sidebar-action">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+
+                <button id="clearCompleted" class="sidebar-action danger-action">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Clear Completed</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- HEADER -->
+            <header class="header">
+
+                <div>
+                    <p class="greeting">Good day 👋</p>
+                    <h1>My Tasks</h1>
+                </div>
+
+                <div class="header-actions">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+
+                    <button id="mobileMenu" class="icon-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="doneTasks">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+
+                    <div>
+                        <p>Overdue</p>
+                        <h2 id="overdueTasks">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+            <section class="progress-section">
+
+                <div class="progress-header">
+                    <div>
+                        <h3>Today's Progress</h3>
+                        <p id="progressText">0% completed</p>
+                    </div>
+
+                    <div class="progress-circle">
+                        <span id="progressPercent">0%</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+            </section>
+
+
+            <!-- ADD TASK -->
+            <section class="add-task-section">
+
+                <form id="taskForm">
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <select id="categoryInput">
+
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Health">Health</option>
+
+                    </select>
+
+
+                    <select id="priorityInput">
+
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+
+                    </select>
+
+
+                    <input
+                        type="date"
+                        id="dueDateInput"
+                    >
+
+
+                    <button class="add-btn" type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- TOOLBAR -->
+            <section class="toolbar">
+
+                <div class="filter-buttons">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <select id="sortSelect">
+
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="priority">Priority</option>
+                    <option value="dueDate">Due Date</option>
+
+                </select>
+
+            </section>
+
+
+            <!-- TASK LIST -->
+            <section id="taskList" class="task-list">
+            </section>
+
+
+            <!-- EMPTY STATE -->
+            <section id="emptyState" class="empty-state">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+
+                <h2>No tasks found</h2>
+
+                <p>
+                    Add a new task to get started.
+                </p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>
+                    <span id="remainingCount">0</span>
+                    tasks remaining
+                </p>
+
+                <p>
+                    TaskFlow • Built with HTML, CSS & JavaScript
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Edit Task</h2>
+
+                <button id="closeModal" class="close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="editForm">
+
+                <input type="hidden" id="editTaskId">
+
+                <label>Task Name</label>
+
+                <input
+                    type="text"
+                    id="editTaskInput"
+                    required
+                >
+
+
+                <label>Category</label>
+
+                <select id="editCategory">
+
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+
+                </select>
+
+
+                <label>Priority</label>
+
+                <select id="editPriority">
+
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+
+                </select>
+
+
+                <label>Due Date</label>
+
+                <input
+                    type="date"
+                    id="editDueDate"
+                >
+
+
+                <button class="save-btn" type="submit">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check"></i>
+        <span id="toastMessage">Task added</span>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
